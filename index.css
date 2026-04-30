@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  /* Olive Green Palette */
+  --color-eco-50: #f7fee7;
+  --color-eco-100: #ecfccb;
+  --color-eco-200: #d9f99d;
+  --color-eco-300: #bef264;
+  --color-eco-500: #84cc16;
+  --color-eco-600: #65a30d;
+  --color-eco-700: #4d7c0f;
+  --color-eco-900: #365314;
+  --color-eco-950: #1a2e05;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+body {
+  @apply bg-eco-50 text-slate-900 font-sans transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-black text-slate-50;
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Scrollbar for modern look */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-eco-200 dark:bg-eco-900/50 rounded-full;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-eco-500 dark:bg-eco-700;
+}
+
+@keyframes user-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
